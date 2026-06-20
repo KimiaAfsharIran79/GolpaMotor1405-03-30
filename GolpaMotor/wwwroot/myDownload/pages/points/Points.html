@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>مدیریت امتیازات</title>
+
+    <link rel="stylesheet" href="../../download/bootstrap-5.3.8-dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="../../download/fontawesome-free-6.7.2-web/css/all.min.css">
+    <link rel="stylesheet" href="../../download/vazirmatn-master/Vazirmatn-font-face.css">
+    <link rel="stylesheet" href="../../pages/points/Points.css">
+  
+</head>
+
+<body>
+
+<div class="container-fluid py-5">
+
+    <div class="page-title d-flex align-items-center gap-3 mb-4">
+        <div class="star-box">
+            <i class="fa-regular fa-star"></i>
+        </div>
+    
+        <h1 class="mb-0">مدیریت امتیازات</h1>
+    </div>
+
+
+    <!-- فرم -->
+    <div class="custom-card mb-4">
+
+        <div class="card-header-custom">
+
+            <div>
+                <i class="fa-solid fa-plus"></i>
+                افزودن امتیاز محصول
+            </div>
+
+        </div>
+
+        <div class="card-body p-5">
+
+            <div class="row">
+
+                <div class="col-lg-6 mb-4">
+
+                    <label>
+                        نام محصول
+                        <span>*</span>
+                    </label>
+
+                    <input type="text"
+                           class="form-control custom-input"
+                           placeholder="نام محصول را وارد کنید">
+
+                </div>
+
+                <div class="col-lg-6 mb-4">
+
+                    <label>
+                        امتیاز
+                        <span>*</span>
+                    </label>
+
+                    <select class="form-select custom-input">
+
+                        <option>1</option>
+                        <option>2</option>
+                        <option>3</option>
+                        <option>4</option>
+                        <option>5</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <button class="btn submit-btn">
+                ثبت
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- جدول -->
+
+    <div class="custom-card">
+
+        <div class="card-header-custom">
+
+            <div>
+                <i class="fa-solid fa-table-list"></i>
+                لیست امتیازات محصولات
+            </div>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table align-middle text-center">
+
+                <thead>
+
+                <tr>
+                    <th>ردیف</th>
+                    <th>نام محصول</th>
+                    <th>امتیاز</th>
+                    <th>عملیات</th>
+                </tr>
+
+                </thead>
+
+                <tbody>
+
+                <tr>
+                    <td>1</td>
+                    <td>میل لنگ</td>
+                    <td>3</td>
+                    <td>
+
+                        <button class="edit-btn">
+                            <i class="fa-solid fa-pen"></i>
+                            ویرایش
+                        </button>
+
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>2</td>
+                    <td>گیربکس</td>
+                    <td>8</td>
+                    <td>
+
+                        <button class="edit-btn">
+                            <i class="fa-solid fa-pen"></i>
+                            ویرایش
+                        </button>
+
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>3</td>
+                    <td>پیستون</td>
+                    <td>5</td>
+                    <td>
+
+                        <button class="edit-btn">
+                            <i class="fa-solid fa-pen"></i>
+                            ویرایش
+                        </button>
+
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>4</td>
+                    <td>دیسک ترمز</td>
+                    <td>4</td>
+                    <td>
+
+                        <button class="edit-btn">
+                            <i class="fa-solid fa-pen"></i>
+                            ویرایش
+                        </button>
+
+                    </td>
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- PAGINATION -->
+    <div class="table-footer">
+        <div class="table-info">
+            نمایش 1 تا 4 از 150 مورد
+        </div>
+        <nav>
+            <ul class="pagination mb-0">
+    
+                <li class="page-item disabled">
+                    <a class="page-link">قبلی</a>
+                </li>
+    
+                <li class="page-item active">
+                    <a class="page-link">1</a>
+                </li>
+    
+                <li class="page-item">
+                    <a class="page-link">2</a>
+                </li>
+    
+                <li class="page-item">
+                    <a class="page-link">3</a>
+                </li>
+    
+                <li class="page-item disabled">
+                    <a class="page-link">...</a>
+                </li>
+    
+                <li class="page-item">
+                    <a class="page-link">10</a>
+                </li>
+    
+                <li class="page-item">
+                    <a class="page-link">بعدی</a>
+                </li>
+    
+            </ul>
+        </nav>
+    </div>
+</div>
+
+</body>
+</html>

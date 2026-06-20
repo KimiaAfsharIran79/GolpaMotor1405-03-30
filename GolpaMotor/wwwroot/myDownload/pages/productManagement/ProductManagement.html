@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>مدیریت محصولات</title>
+
+    <link rel="stylesheet" href="../../download/bootstrap-5.3.8-dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../../download/fontawesome-free-6.7.2-web/css/all.min.css">
+    <link rel="stylesheet" href="../../download/vazirmatn-master/Vazirmatn-font-face.css">
+    <link rel="stylesheet" href="../../pages/productManagement/ProductManagement.css">
+    
+</head>
+
+<body>
+
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <div class="page-title">مدیریت محصولات</div>
+            <div class="page-subtitle">مدیریت لوازم یدکی خودرو</div>
+        </div>
+
+        <button class="btn btn-primary px-4 py-2" data-bs-toggle="modal" data-bs-target="#addProductModal">
+            <i class="fa fa-plus"></i>
+            محصول جدید
+        </button>
+
+    </div>
+
+    <div class="row mb-4">
+
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body">
+                    <h6 class="text-muted">کل محصولات</h6>
+                    <h3 class="fw-bold text-primary">125</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body">
+                    <h6 class="text-muted">محصولات موجود</h6>
+                    <h3 class="fw-bold text-success">98</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body">
+                    <h6 class="text-muted">ناموجود</h6>
+                    <h3 class="fw-bold text-danger">27</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body">
+                    <h6 class="text-muted">میانگین امتیاز</h6>
+                    <h3 class="fw-bold text-warning">4.7</h3>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="search-card">
+
+        <div class="section-title mb-4">
+            <i class="fa-solid fa-magnifying-glass text-success"></i>
+            جستجوی محصولات
+        </div>
+
+        <div class="row">
+
+            <div class="col-md-4 mb-3">
+                <input type="text" class="form-control" placeholder="نام محصول">
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <select class="form-select">
+                    <option>همه وضعیت ها</option>
+                    <option>موجود</option>
+                    <option>ناموجود</option>
+                </select>
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <select class="form-select">
+                    <option>همه امتیازها</option>
+                    <option>5 ستاره</option>
+                    <option>4 ستاره</option>
+                    <option>3 ستاره</option>
+                    <option>2 ستاره</option>
+                    <option>1 ستاره</option>
+                </select>
+            </div>
+
+            <div class="col-md-1 mb-3">
+                <button class="btn btn-success w-100">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </div>
+
+            <div class="col-md-1 mb-3">
+                <button class="btn btn-secondary w-100">
+                    <i class="fa-solid fa-rotate"></i>
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="main-card">
+
+        <div class="p-4">
+
+            <div class="section-title mb-3">
+                <i class="fa fa-table text-primary"></i>
+                لیست محصولات
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>عکس</th>
+                            <th>نام محصول</th>
+                            <th>برند</th>
+                            <th>قیمت</th>
+                            <th>امتیاز</th>
+                            <th>وضعیت</th>
+                            <th>جزئیات</th>
+                            <th>ویرایش</th>
+                            <th>حذف</th>
+                            <th>حذف عکس</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td><img src="../../images/brake-pad.jpg" class="product-image"></td>
+                            <td>لنت ترمز جلو پراید</td>
+                            <td>ایساکو</td>
+                            <td>850,000</td>
+                            <td>5</td>
+                            <td><span class="status-active">موجود</span></td>
+                            <td><button class="btn btn-sm btn-details" data-bs-toggle="modal" data-bs-target="#detailsModal"><i class="fa fa-eye"></i></button></td>
+                            <td><button class="btn btn-sm btn-edit" data-bs-toggle="modal" data-bs-target="#editProductModal"><i class="fa fa-pen"></i></button></td>
+                            <td><button class="btn btn-sm btn-delete" data-bs-toggle="modal" data-bs-target="#deleteModal"><i class="fa fa-trash"></i></button></td>
+                            <td><button class="btn btn-sm btn-remove-image" data-bs-toggle="modal" data-bs-target="#removeImageModal"><i class="fa fa-image"></i></button></td>
+                        </tr>
+                        
+                        <tr>
+                            <td><img src="../../images/radiator.jpg" class="product-image"></td>
+                            <td>رادیاتور ال90</td>
+                            <td>کروز</td>
+                            <td>2,450,000</td>
+                            <td>4</td>
+                            <td><span class="status-active">موجود</span></td>
+                            <td><button class="btn btn-sm btn-details" data-bs-toggle="modal" data-bs-target="#detailsModal"><i class="fa fa-eye"></i></button></td>
+                            <td><button class="btn btn-sm btn-edit" data-bs-toggle="modal" data-bs-target="#editProductModal"><i class="fa fa-pen"></i></button></td>
+                            <td><button class="btn btn-sm btn-delete" data-bs-toggle="modal" data-bs-target="#deleteModal"><i class="fa fa-trash"></i></button></td>
+                            <td><button class="btn btn-sm btn-remove-image" data-bs-toggle="modal" data-bs-target="#removeImageModal"><i class="fa fa-image"></i></button></td>
+                        </tr>
+                        
+                        <tr>
+                            <td><img src="../../images/waterpump.jpg" class="product-image"></td>
+                            <td>واتر پمپ پژو 405</td>
+                            <td>عظام</td>
+                            <td>1,150,000</td>
+                            <td>5</td>
+                            <td><span class="status-active">موجود</span></td>
+                            <td><button class="btn btn-sm btn-details" data-bs-toggle="modal" data-bs-target="#detailsModal"><i class="fa fa-eye"></i></button></td>
+                            <td><button class="btn btn-sm btn-edit" data-bs-toggle="modal" data-bs-target="#editProductModal"><i class="fa fa-pen"></i></button></td>
+                            <td><button class="btn btn-sm btn-delete" data-bs-toggle="modal" data-bs-target="#deleteModal"><i class="fa fa-trash"></i></button></td>
+                            <td><button class="btn btn-sm btn-remove-image" data-bs-toggle="modal" data-bs-target="#removeImageModal"><i class="fa fa-image"></i></button></td>
+                        </tr>
+                        
+                        <tr>
+                            <td><img src="../../images/cylanderHead.jpg" class="product-image"></td>
+                            <td> سر سیلندر</td>
+                            <td> سیلندر</td>
+                            <td>980,000</td>
+                            <td>4</td>
+                            <td><span class="status-active">موجود</span></td>
+                            <td><button class="btn btn-sm btn-details" data-bs-toggle="modal" data-bs-target="#detailsModal"><i class="fa fa-eye"></i></button></td>
+                            <td><button class="btn btn-sm btn-edit" data-bs-toggle="modal" data-bs-target="#editProductModal"><i class="fa fa-pen"></i></button></td>
+                            <td><button class="btn btn-sm btn-delete" data-bs-toggle="modal" data-bs-target="#deleteModal"><i class="fa fa-trash"></i></button></td>
+                            <td><button class="btn btn-sm btn-remove-image" data-bs-toggle="modal" data-bs-target="#removeImageModal"><i class="fa fa-image"></i></button></td>
+                        </tr>
+                        
+                        <tr>
+                            <td><img src="../../images/piston.jpg" class="product-image"></td>
+                            <td>پیستون</td>
+                            <td>NGK</td>
+                            <td>320,000</td>
+                            <td>5</td>
+                            <td><span class="status-inactive">ناموجود</span></td>
+                            <td><button class="btn btn-sm btn-details" data-bs-toggle="modal" data-bs-target="#detailsModal"><i class="fa fa-eye"></i></button></td>
+                            <td><button class="btn btn-sm btn-edit" data-bs-toggle="modal" data-bs-target="#editProductModal"><i class="fa fa-pen"></i></button></td>
+                            <td><button class="btn btn-sm btn-delete" data-bs-toggle="modal" data-bs-target="#deleteModal"><i class="fa fa-trash"></i></button></td>
+                            <td><button class="btn btn-sm btn-remove-image" data-bs-toggle="modal" data-bs-target="#removeImageModal"><i class="fa fa-image"></i></button></td>
+                        </tr>
+                        
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Pagination -->
+    <div class="d-flex justify-content-between align-items-center mt-4 flex-wrap gap-2 text-muted small">
+
+        <div>
+            نمایش 1 تا 5 از 100 مورد
+        </div>
+    
+        <nav>
+            <ul class="pagination mb-0">
+                <li class="page-item disabled">
+                    <a class="page-link">قبلی</a>
+                </li>
+    
+                <li class="page-item active"><a class="page-link">1</a></li>
+                <li class="page-item"><a class="page-link">2</a></li>
+                <li class="page-item"><a class="page-link">3</a></li>
+    
+                <li class="page-item">
+                    <a class="page-link">بعدی</a>
+                </li>
+            </ul>
+        </nav>
+    
+    </div>
+
+</div>
+
+<!-- Add Product Modal -->
+<div class="modal fade" id="addProductModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="btn-close ms-0 me-auto" data-bs-dismiss="modal"></button>
+                <h5 class="modal-title">افزودن محصول جدید</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="mb-2">نام محصول</label>
+                        <input type="text" class="form-control">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="mb-2">برند</label>
+                        <input type="text" class="form-control">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="mb-2">قیمت</label>
+                        <input type="text" class="form-control">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="mb-2">موجودی</label>
+                        <input type="number" class="form-control">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="mb-2">امتیاز</label>
+                        <select class="form-select">
+                            <option>1</option>
+                            <option>2</option>
+                            <option>3</option>
+                            <option>4</option>
+                            <option>5</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="mb-2">وضعیت</label>
+                        <select class="form-select">
+                            <option>موجود</option>
+                            <option>ناموجود</option>
+                        </select>
+                    </div>
+                    <div class="col-md-12 mb-3">
+                        <label class="mb-2">عکس محصول</label>
+                        <input type="file" class="form-control">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-back" data-bs-dismiss="modal">انصراف</button>
+                <button class="btn btn-save">ثبت</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Details Modal -->
+<div class="modal fade" id="detailsModal">
+
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <button type="button" class="btn-close ms-0 me-auto" data-bs-dismiss="modal"></button>
+                <h5 class="modal-title">جزئیات محصول</h5>
+            </div>
+
+            <div class="modal-body">
+
+                <div class="text-center mb-3">
+                    <img src="images/brake-pad.jpg" class="img-fluid rounded-3" width="180">
+                </div>
+
+                <table class="table">
+                    <tr><th>نام محصول</th><td>لنت ترمز جلو پراید</td></tr>
+                    <tr><th>برند</th><td>ایساکو</td></tr>
+                    <tr><th>قیمت</th><td>850,000 تومان</td></tr>
+                    <tr><th>امتیاز</th><td>5</td></tr>
+                    <tr><th>وضعیت</th><td>موجود</td></tr>
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Edit Modal -->
+<div class="modal fade" id="editProductModal" tabindex="-1">
+
+    <div class="modal-dialog modal-lg">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <button type="button" class="btn-close ms-0 me-auto" data-bs-dismiss="modal"></button>
+                <h5 class="modal-title">ویرایش محصول</h5>
+            </div>
+
+            <div class="modal-body">
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label class="mb-2">نام محصول</label>
+                        <input type="text" class="form-control" value="لنت ترمز جلو پراید">
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="mb-2">برند</label>
+                        <input type="text" class="form-control" value="ایساکو">
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="mb-2">قیمت</label>
+                        <input type="number" class="form-control" value="850000">
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="mb-2">موجودی</label>
+                        <input type="number" class="form-control" value="15">
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="mb-2">امتیاز</label>
+                        <select class="form-select">
+                            <option>1</option>
+                            <option>2</option>
+                            <option>3</option>
+                            <option>4</option>
+                            <option selected>5</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="mb-2">وضعیت</label>
+                        <select class="form-select">
+                            <option selected>موجود</option>
+                            <option>ناموجود</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-12 mb-3">
+                        <label class="mb-2">عکس جدید</label>
+                        <input type="file" class="form-control">
+                    </div>
+
+                    <div class="col-md-12 mb-3">
+                        <label class="mb-2">توضیحات</label>
+                        <textarea class="form-control" rows="4">لنت ترمز جلو مناسب خودرو پراید</textarea>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-back" data-bs-dismiss="modal">بازگشت</button>
+                <button class="btn btn-save">ذخیره تغییرات</button>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Delete Modal -->
+<div class="modal fade" id="deleteModal">
+
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <button type="button" class="btn-close ms-0 me-auto" data-bs-dismiss="modal"></button>
+                <h5 class="modal-title text-danger">حذف محصول</h5>
+            </div>
+
+            <div class="modal-body text-center">
+                <i class="fa-solid fa-triangle-exclamation text-danger fs-1 mb-3"></i>
+                <h5>آیا از حذف محصول اطمینان دارید؟</h5>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Remove Image Modal -->
+<div class="modal fade" id="removeImageModal">
+
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <button type="button" class="btn-close ms-0 me-auto" data-bs-dismiss="modal"></button>
+                <h5 class="modal-title text-danger">حذف تصویر محصول</h5>
+            </div>
+
+            <div class="modal-body text-center">
+                <i class="fa-solid fa-image text-danger fs-1 mb-3"></i>
+                <h5>آیا از حذف تصویر محصول اطمینان دارید؟</h5>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
